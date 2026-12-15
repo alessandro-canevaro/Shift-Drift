@@ -1,0 +1,19 @@
+_target_: nuplan.planning.scenario_builder.scenario_filter.ScenarioFilter
+_convert_: "all"
+
+# Get ALL scenarios from custom database - only from tagged frames
+scenario_types: ['Great_Munich', 'Fabulous_Sindelfingen', 'Visionary_SanFrancisco', 'Vibrant_Berlin', 'Stunning_Stuttgart']  # Only extract scenarios from frames with scenario_tags
+scenario_tokens: null  # Accept all tokens (but only those with tags due to scenario_types filter)
+log_names: null
+map_names: null
+
+num_scenarios_per_type: null
+limit_total_scenarios: null
+timestamp_threshold_s: null
+ego_displacement_minimum_m: null
+ego_start_speed_threshold: null
+ego_stop_speed_threshold: null
+speed_noise_tolerance: null
+expand_scenarios: false  # False = keep full scenario length (needed for simulation)
+remove_invalid_goals: false  # Don't remove any scenarios
+shuffle: false

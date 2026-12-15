@@ -1,0 +1,17 @@
+_target_: shift_and_drift.planning.perturbed_motion_models.PerturbedKinematicBicycleModel
+_convert_: 'all'
+
+vehicle: ${scenario_builder.vehicle_parameters}
+max_steering_angle: 1.0471975511965976
+accel_time_constant: 0.2
+steering_angle_time_constant: 0.05
+
+noise_mode: ou              # gaussian (i.i.d. per step) or ou (Ornstein-Uhlenbeck, temporally correlated)
+noise_level: high           # low | medium | high (see NOISE_LEVELS in perturbed_motion_models.py)
+noise_seed: 42              # -1 for a random seed
+accel_std: null             # optional, overrides the std of the noise level preset [m/s^2]
+steer_std: null             # optional, overrides the std of the noise level preset [rad/s]
+accel_mean: 0.0
+steer_mean: 0.0
+ou_accel_theta: 2.0
+ou_steer_theta: 2.0

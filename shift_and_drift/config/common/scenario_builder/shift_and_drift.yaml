@@ -1,0 +1,20 @@
+_target_: shift_and_drift.planning.scenario_builder.ShiftAndDriftScenarioBuilder
+_convert_: 'all'
+
+# Output of data_converter: <data_root>/<city>/*.db and <map_root>/<city>/1.0.0/map.gpkg
+data_root: ${oc.env:SHIFT_DRIFT_DATA_ROOT}
+map_root: ${oc.env:SHIFT_DRIFT_MAPS_ROOT}
+sensor_root: ${oc.env:SHIFT_DRIFT_DATA_ROOT}
+
+db_files: null  # null: all .db files below data_root (recursive), otherwise the given file(s)/dir(s)
+
+map_version: 1.0.0
+
+include_cameras: false # Include camera data in the scenarios.
+
+max_workers: null
+verbose: ${verbose}
+
+defaults:
+  - vehicle_parameters: nuplan_vehicle_parameters
+  - scenario_mapping: shift_and_drift_scenario_mapping

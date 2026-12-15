@@ -1,0 +1,22 @@
+_target_: nuplan.planning.scenario_builder.nuplan_db.nuplan_scenario_utils.ScenarioMapping
+_convert_: 'all'
+
+# Custom scenario mapping for converted CoreContainer database
+
+# Global subsample override (subsample to 10Hz for simulation/nuboard)
+# 0.5 means take every other frame (20Hz -> 10Hz)
+subsample_ratio_override: 0.5
+
+# Scenario extraction settings
+# Format: [scenario_duration_s, extraction_offset_s, subsample_ratio (optional)]
+# extraction_offset: negative means "start X seconds BEFORE the tag"
+# 
+# Our scenario_tag is at frame 60 (3.0s at 20Hz)
+# Standard NuPlan format: [15.0, -3.0] means:
+#   - Start 3.0s before the tag (gives history for context)
+#   - Run for 15.0s total (3s history + 12s future planning horizon)
+#   - At 10Hz (subsample 0.5): 30 history frames + 120 future frames = 150 total
+scenario_map:
+  # Use standard NuPlan settings: 15s total, -3s offset (12s planning horizon)
+  # '*' wildcard applies to ALL scenario types
+  '*': [15.0, 0.0, 0.5]

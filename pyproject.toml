@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shift-and-drift"
+version = "0.1.0"
+description = "Shift & Drift: a nuPlan-based closed-loop benchmark with perturbed ego dynamics, plus a DeepScenario to NuPlan data converter"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy<2.0",
+    "omegaconf",
+]
+
+[project.optional-dependencies]
+# Only needed for the DeepScenario -> NuPlan data converter
+convert = [
+    "tzdata>=2022.1",
+    "pandas>=2.0",
+    "pyarrow",
+    "shapely>=2.0",
+    "pyproj",
+    "lxml",
+    "tqdm",
+    "opendrive2lanelet>=1.2",
+    "scipy",
+    "geopandas",
+    "pyogrio",
+    "bevad-sim",
+]
+
+[project.scripts]
+shift-and-drift-convert = "data_converter.main:main"
+
+[tool.setuptools.packages.find]
+include = ["data_converter*", "shift_and_drift*"]
+
+[tool.setuptools.package-data]
+shift_and_drift = ["**/*.yaml"]
+data_converter = ["corrections/*.json", "corrections/maps/*.sqlite"]

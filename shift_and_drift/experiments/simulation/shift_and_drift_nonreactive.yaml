@@ -1,0 +1,35 @@
+# @package _global_
+# Must contain the challenge name of the metric aggregator, otherwise no scores are aggregated
+job_name: closed_loop_nonreactive_agents
+
+# Shift & Drift closed-loop benchmark, nonreactive agents.
+# Mirrors nuPlan's closed_loop_nonreactive_agents, with the Shift & Drift scenarios and metric thresholds.
+# Select your planner with `planner=<name>`; swap the ego controller with `ego_controller=<name>`,
+# e.g. `ego_controller/motion_model=perturbed_kinematic_bicycle` for perturbed dynamics.
+
+defaults:
+  - override /observation: box_observation
+  - override /ego_controller: two_stage_controller
+  - override /planner: simple_planner
+  - override /simulation_metric: simulation_closed_loop_nonreactive_agents
+  - override /metric_aggregator:
+      - closed_loop_nonreactive_agents_weighted_average
+  - override /scenario_builder: shift_and_drift
+  - override /scenario_filter: shift_and_drift
+
+# Metric thresholds adapted to the Shift & Drift data
+simulation_metric:
+  high_level:
+    drivable_area_compliance_statistics:
+      max_violation_threshold: 3.0
+    time_to_collision_within_bound_statistics:
+      least_min_ttc: 0.5
+    driving_direction_compliance_statistics:
+      driving_direction_compliance_threshold: 4.0
+      driving_direction_violation_threshold: 10.0
+  low_level:
+    ego_lon_jerk_statistics:
+      max_abs_lon_jerk: 6.0
+    ego_lon_acceleration_statistics:
+      min_lon_accel: -6.0
+      max_lon_accel: 4.0

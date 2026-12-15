@@ -19,3 +19,14 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+Third-Party Components Notice
+
+While the overall project is licensed under the MIT License, this repository
+includes third-party components that are licensed under their own terms:
+
+- BEVAD — MIT License (Copyright dmholtz)
+- Nuplan Devkit — Apache License 2.0 (Copyright Motional)
+
