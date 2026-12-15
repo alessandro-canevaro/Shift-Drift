@@ -331,7 +331,16 @@ python scripts/read_results.py $NUPLAN_EXP_ROOT/exp/<experiment_name>/<job_name>
 If you use this toolkit in your research, please cite:
 
 ```bibtex
-[TBD]
+@INPROCEEDINGS{11776049,
+  author={Canevaro, Alessandro and Yu, Hang and Schmidt, Julian and Li, Peizheng and Lindner, Silvan and Stork, Wilhelm and Martius, Georg and Jordan, Julian},
+  booktitle={2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, 
+  title={Shift & Drift: A Zero-Shot Benchmark for Generalizable and Robust Autonomous Driving Motion Planning}, 
+  year={2026},
+  volume={},
+  number={},
+  pages={11385-11392},
+  keywords={Modeling;Printing;Tracking;Training;Vehicles;Safety;Noise;Arrays;Simulation;Measurement},
+  doi={10.1109/IROS61738.2026.11776049}}
 ```
 
 ## License
